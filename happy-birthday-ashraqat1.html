@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy birthday, Ashraqat</title>
+<meta name="claude:search" content="An animated birthday greeting for Ashraqat. Tap an envelope, watercolour-style flowers fill the screen, then a pixel forest, a typed letter and a cake.">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@700&family=Space+Mono&display=swap" rel="stylesheet">
+<style>
+:root{box-sizing:border-box;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0);--wine:#6e1430;--paper:#f4eddf;--pink:#f8cddd}
+*{box-sizing:inherit;margin:0}
+html,body{height:100%;overflow:hidden}
+body{background:#f1e9da;font-family:'Space Mono',monospace;color:#3b2a2a}
+#stage{position:fixed;left:50%;top:50%;width:960px;height:600px;overflow:hidden;background:#f1e9da}
+section{position:absolute;inset:0;display:none;text-align:center}
+section.on{display:block}
+.c{position:absolute;left:50%;top:50%;translate:-50% -50%}
+button{font:inherit;cursor:pointer;color:inherit;border:0;background:none}
+.btn{background:var(--paper);border:2px solid var(--wine);box-shadow:3px 3px 0 var(--wine);padding:6px 46px}
+#env{width:120px;animation:bob 1.6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px) rotate(-4deg)}}
+.tip{position:absolute;bottom:90px;width:100%}
+.fx{position:absolute;inset:0;z-index:9;pointer-events:none}
+.fl{position:absolute}
+.win{position:absolute;width:400px;height:250px;left:calc(50% - 200px);top:calc(50% - 125px);background:var(--paper);border:8px solid var(--wine);border-top-width:24px}
+.win::after{content:"– ×";position:absolute;right:4px;top:-23px;color:#fff;font-size:14px}
+.sky{background:#93d6e0}
+.scene{position:absolute;inset:0;background:linear-gradient(#a9ddea 70%,#b5e596 70%);overflow:hidden}
+.cloud{position:absolute;height:34px;background:#f8c3da;box-shadow:30px -20px 0 #fff,60px 0 0 #f8c3da}
+.tree{position:absolute;width:100px;clip-path:polygon(50% 0,70% 22%,62% 22%,82% 46%,70% 46%,93% 70%,80% 70%,100% 92%,55% 92%,55% 100%,45% 100%,45% 92%,0 92%,20% 70%,7% 70%,30% 46%,18% 46%,38% 22%,30% 22%);background:repeating-linear-gradient(transparent 0 10px,#0003 10px 14px),var(--c)}
+.bal{position:absolute;bottom:-60px;width:30px;height:38px;border-radius:50%;animation:up 8s linear infinite}
+@keyframes up{to{translate:0 -680px}}
+.tag{position:relative;display:table;margin:0 auto 14px;font:700 76px/1.1 'Pixelify Sans',monospace;padding:2px 34px;border:4px solid #4a2540;box-shadow:6px 6px 0 #4a2540;background:#fdf0a6;color:#d9208a;rotate:-5deg}
+.tag+.tag{background:#cdb6f5;color:#ffe45c;rotate:4deg}
+.tag+.tag+.tag{background:var(--pink);color:#2f9fd8;rotate:-4deg}
+.next{position:absolute;right:80px;bottom:96px}
+.paper{position:absolute;inset:50px 70px;background:var(--paper);border-radius:16px;box-shadow:0 12px 0 #b5e596,0 -16px 0 var(--pink),0 16px 34px #0003}
+.paper::after{content:"– ×";position:absolute;right:16px;top:8px;border:1px solid var(--wine);padding:0 6px}
+.frame{position:absolute;inset:40px 30px 26px;border:2px solid var(--wine)}
+#letter{text-align:left;padding:30px 40px;font-size:18px;line-height:2.1;white-space:pre-wrap}
+.word{position:absolute;font-size:18px}
+.p .win{width:350px;left:calc(50% - 160px)}
+.p .tag{font-size:60px}
+.p .next{right:36px;bottom:110px}
+.p .paper{inset:50px 16px 175px}
+.p .frame{inset:40px 14px 20px}
+.p #letter{padding:30px 14px;font-size:14.5px}
+</style>
+</head>
+<body>
+<div id="stage">
+<section id="s1" class="on"><button id="env" class="c" aria-label="Open the envelope"><svg viewBox="0 0 120 84"><path fill="#e3cfa8" stroke="#8a6d4b" stroke-width="2" d="M3 3h114v78H3z"/><path fill="none" stroke="#8a6d4b" stroke-width="2" d="M3 3l57 46 57-46M3 81l42-40M117 81L75 41"/><circle cx="60" cy="49" r="10" fill="#c9566f"/></svg></button><p class="tip">tap to open</p></section>
+<section id="s3" class="sky"><div class="scene"><div style="position:relative;z-index:2;padding-top:90px"><h1 class="tag">happy</h1><h1 class="tag">birthday,</h1><h1 class="tag">Ashraqat!</h1></div></div><button class="btn next" style="z-index:3" onclick="letter()">next ♡</button></section>
+<section id="s4" class="sky"><div class="paper"><div class="frame"><p id="letter"></p></div></div><button class="btn next" id="n4" onclick="go('s5')">one more ♡</button></section>
+<section id="s5" class="sky"><div class="paper"><div class="frame" id="end"><button class="c" aria-label="Make a wish" onclick="burst()"><span class="cake" style="display:block;width:190px"></span></button><p class="tip" style="bottom:20px">make a wish, it’s already coming true</p></div></div></section>
+</div>
+<script>
+const $=s=>document.querySelector(s),all=s=>document.querySelectorAll(s),R=Math.random,pick=a=>a[R()*a.length|0];
+function add(p,cls,css,html=''){const e=document.createElement('div');e.className=cls;e.style.cssText=css;e.innerHTML=html;p.appendChild(e);return e}
+function go(id){document.documentElement.style.background=document.body.style.background={s1:'#f1e9da',s3:'#a9ddea'}[id]||'#93d6e0';all('section').forEach(s=>s.classList.toggle('on',s.id===id))}
+const cols=[['#e8657a','#f6a3a8'],['#f2906a','#fbc4a0'],['#fbe3c8','#fff6e8'],['#d9548c','#f19ac0'],['#8d86cf','#b9b6ea'],['#f3b53f','#fbd878']];
+function petals(n,len,w,fill,off=0){let s='';for(let i=0;i<n;i++)s+=`<ellipse cx="0" cy="${-len/2}" rx="${w}" ry="${len/2}" fill="${fill}" stroke="#a8324f" stroke-opacity=".25" transform="rotate(${i*360/n+off})"/>`;return s}
+function flower(){const[a,b]=pick(cols),t=R()*3|0;let s='';
+if(t==0)s=petals(7,48,22,a)+petals(6,36,18,b,25)+petals(5,25,13,a,10)+petals(4,14,9,b,40);
+else if(t==1)s=petals(16,49,8,a)+petals(14,36,7,b,11)+'<circle r="11" fill="#d98a1f"/><circle r="6" fill="#7a4a1c"/>';
+else for(let i=0;i<34;i++){const r=R()*38,g=R()*7;s+=`<g transform="translate(${r*Math.cos(g)} ${r*Math.sin(g)})">${petals(4,13,6,pick(['#8d9fd8','#b9b6ea','#a78fd0']),R()*90)}<circle r="2" fill="#fff"/></g>`}
+return `<svg viewBox="-50 -50 100 100" width="100%">${s}</svg>`}
+let W=960,H=600;
+function burst(done){const layer=add($('#stage'),'fx',''),step=80,pts=[];
+for(let y=0;y<H+step;y+=step)for(let x=0;x<W+step;x+=step)pts.push([x+R()*30-15,y+R()*30-15]);
+const far=Math.hypot(W,H)/2;
+pts.sort(()=>R()-.5).forEach(([x,y])=>{const d=140+R()*60,dx=x-W/2,dy=y-H/2,r=R()*60-30,
+e=add(layer,'fl',`width:${d}px;left:${x-d/2}px;top:${y-d/2}px`,flower());
+e.animate([{transform:`translate(${-dx*.6}px,${-dy*.6}px) scale(0) rotate(${r-90}deg)`},{transform:`rotate(${r}deg)`}],{duration:1100,delay:Math.hypot(dx,dy)/far*700,easing:'cubic-bezier(.2,.8,.25,1)',fill:'both'})});
+setTimeout(()=>{if(done)done();const a=layer.animate([{opacity:1},{opacity:0}],{duration:1100,easing:'ease-in-out',fill:'forwards'});a.onfinish=()=>layer.remove()},2100)}
+let busy=false;
+$('#env').onclick=()=>{if(busy)return;busy=true;burst(()=>go('s3'))};
+let box='';const px=(x,y,w,h,f)=>box+=`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}"/>`;
+px(19,2,2,3,'#f6a21c');px(19,5,2,6,'#d9548c');[[13,11,14],[9,20,22],[5,29,30]].forEach(([x,y,w])=>{px(x,y,w,9,'#f7e3c4');px(x,y,w,3,'#fff');px(x,y+5,w,2,'#c9566f')});px(2,38,36,2,'#9a8f99');
+all('.cake').forEach(c=>c.innerHTML=`<svg viewBox="0 0 40 40" shape-rendering="crispEdges">${box}</svg>`);
+const sc=$('.scene');
+[[60,50],[360,30],[640,70]].forEach(([x,y])=>add(sc,'cloud',`left:${x/8.4}%;top:${y}px;width:80px`));
+[[0,300],[70,210],[140,150],[600,170],[665,280],[745,330]].forEach(([x,h],i)=>add(sc,'tree',`left:${x/8.4}%;bottom:70px;height:${h}px;--c:${['#4a9e62','#a77cc0','#2f8a6a'][i%3]}`));
+for(let i=0;i<7;i++)add(sc,'bal',`left:${4+i*14}%;background:${['#f58ab5','#a98be8','#8fe0a0'][i%3]};animation-delay:${-i*1.3}s`);
+const text="to Ashraqat,\n\nHappy birthday!\n\nI wish you a happy year, full of\ngood things and lots of smiles.\n\nEnjoy your day ♡";
+let timer;function letter(){go('s4');let i=0;clearInterval(timer);timer=setInterval(()=>{$('#letter').textContent=text.slice(0,++i);if(i>=text.length)clearInterval(timer)},45)}
+const words=['kind','funny','brave','gorgeous','sweet','sunny','magic','lovely'].map(w=>add($('#end'),'word','',w+' <span style="color:#c9566f">★</span>'));
+function fit(){const p=innerHeight>innerWidth;const k=Math.min(innerWidth/(p?420:960),innerHeight/(p?800:600));W=innerWidth/k;H=innerHeight/k;const st=$('#stage');st.classList.toggle('p',p);
+st.style.cssText=`width:${W}px;height:${H}px;transform:translate(-50%,-50%) scale(${k})`;
+words.forEach((e,i)=>{const k=i%4,ox=(W-(p?420:960))/2,oy=(H-(p?800:600))/2,left=i<4;e.style.left=(p?(left?[55,35][k%2]:[255,275][k%2]):(left?[180,130,140,175][k]:[585,620,615,580][k]))+ox+'px';
+e.style.top=(p?[45,100,385,430][k]:70+k*75)+oy+'px'})}
+addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>
